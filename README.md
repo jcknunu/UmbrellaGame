@@ -55,6 +55,8 @@ Another issue was that the piece of paper would not bounce off the walls in any 
 
 I fixed this by making it so that the walls apply velocity to the paper's rigid body in the other direction.
 
+(This is in the script for the paper).
+
 ```gdscript
 	elif (body.name == "Wall"):
 		apply_central_force(Vector2(10000, 0))
