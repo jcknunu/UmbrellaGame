@@ -1,7 +1,7 @@
 # UmbrellaGame
 ![GitHub Repo Banner](https://ghrb.waren.build/render/banner?header=%E2%98%94+Umbrella+Game&bg=1A1A1A-1A1A1A&color=FFFFFF&headerfont=Playfair+Display&support=true&watermarkpos=bottom-right)
 <!-- Created with GitHub Repo Banner by Waren Gonzaga: https://ghrb.waren.build -->
-A 2D physics-based game where you play as an unbrella made in Godot.
+A 2D physics-based game where you play as an umbrella made in Godot.
 
 [Video Demonstration](#video-demonstration)
 
@@ -9,10 +9,11 @@ A 2D physics-based game where you play as an unbrella made in Godot.
 
 [Overview](#overview)
 
+[Development](#development)
+
 [Reflections](#reflections)
 
 [Conclusion](#conclusion)
-
 
 
 ## Video Demonstration
@@ -28,6 +29,12 @@ The game can be played in your browser on itch.io here: https://jcknunu.itch.io/
 
 
 ## Overview
+The two main game-objects are the umbrella and piece of paper. You control the umbrella with your mouse, and the paper bounces off the umbrella.
+
+Get the piece of paper to bounce off the umbrella as many times as you can.
+
+
+## Development
 My first game project made in Godot. Through this project, I got familiar with many different aspects of Godot such as:
 * Globals and Global Variables
 * RigidBody2Ds
@@ -38,10 +45,25 @@ My first game project made in Godot. Through this project, I got familiar with m
 
 The umbrella and the piece of paper both use a circular collision mask--this makes it so that the piece of paper will almost always bounce off the umbrella in a non-straightforward way.
 
+
 ## Reflections
 There was an initial bug where if the player simply stayed in one place, the piece of paper would never move and you would get infinite points from it.
 The fix for this was to simply move the piece of paper slightly to the left, causing it to land on the umbrella at a non-perfect angle so that 
 it would be launched in a different direction.
+
+Another issue was that the piece of paper would not bounce off the walls in any way, instead it would stop all of its velocity and fall down, making it hard to get the paper to move away from the wall.
+
+I fixed this by making it so that the walls apply velocity to the paper's rigid body in the other direction.
+
+```gdscript
+	elif (body.name == "Wall"):
+		apply_central_force(Vector2(10000, 0))
+	elif (body.name == "Wall2"):
+		apply_central_force(Vector2(-10000, 0))
+	elif (body.name == "Floor"):
+		set_deferred("freeze", true)
+		game_manager.display_retry()
+```
 
 
 ## Conclusion
