@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c48hts1qmge42"]
+
+[ext_resource type="Script" uid="uid://bohwp1kahhgur" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://b80oy8x8q6goc" path="res://assets/sprites/umbrella.png" id="2_g2els"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
+
+[node name="Player" type="CharacterBody2D" unique_id=574379847]
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=512455292]
+texture = ExtResource("2_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=187546679]
+position = Vector2(0, -2)
+scale = Vector2(4.0799985, 4.0799985)
+shape = SubResource("CircleShape2D_g2els")
+
+[node name="Button" type="Button" parent="." unique_id=784315492]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -38.0
+offset_top = -43.0
+offset_right = -30.0
+offset_bottom = -35.0
+scale = Vector2(9.480002, 9.160003)
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

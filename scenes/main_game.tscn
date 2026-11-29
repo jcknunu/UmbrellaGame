@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dpco0t4agb5ot"]
+
+[ext_resource type="Script" uid="uid://br10o446f5nnp" path="res://scripts/game_manager.gd" id="1_d2op2"]
+[ext_resource type="PackedScene" uid="uid://5t0t0ojmab6r" path="res://scenes/bounce_object.tscn" id="1_s3esy"]
+[ext_resource type="FontFile" uid="uid://cagi2yev655cl" path="res://assets/fonts/PixelOperator8.ttf" id="2_0rdsr"]
+[ext_resource type="PackedScene" uid="uid://c48hts1qmge42" path="res://scenes/player.tscn" id="2_72e8q"]
+[ext_resource type="Script" uid="uid://de1htydcuk2gy" path="res://scripts/countdown.gd" id="3_ipu61"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uvogj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_whep0"]
+
+[node name="Node2D" type="Node2D" unique_id=1164497939]
+
+[node name="GameManager" type="Node" parent="." unique_id=1122215844]
+unique_name_in_owner = true
+script = ExtResource("1_d2op2")
+
+[node name="RetryLabel" type="Label" parent="GameManager" unique_id=1126843567]
+visible = false
+custom_maximum_size = Vector2(-1, 100)
+offset_left = 341.0
+offset_top = 77.0
+offset_right = 564.0
+offset_bottom = 126.0
+theme_override_fonts/font = ExtResource("2_0rdsr")
+theme_override_font_sizes/font_size = 16
+text = "Press SPACE to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="GameManager" unique_id=239315565]
+offset_left = 395.0
+offset_right = 497.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("2_0rdsr")
+theme_override_font_sizes/font_size = 16
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Countdown" type="Label" parent="GameManager" unique_id=334621492]
+offset_left = 395.0
+offset_top = 66.0
+offset_right = 497.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("2_0rdsr")
+theme_override_font_sizes/font_size = 16
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_ipu61")
+
+[node name="Timer" type="Timer" parent="GameManager/Countdown" unique_id=1975339654]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=319707897]
+position = Vector2(445, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1771424479]
+shape = SubResource("WorldBoundaryShape2D_uvogj")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1849671560]
+position = Vector2(157, 0)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1406787202]
+shape = SubResource("WorldBoundaryShape2D_whep0")
+
+[node name="Wall2" type="StaticBody2D" parent="." unique_id=684391297]
+position = Vector2(733, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2" unique_id=1120506785]
+shape = SubResource("WorldBoundaryShape2D_whep0")
+
+[node name="BounceObject" parent="." unique_id=412009487 instance=ExtResource("1_s3esy")]
+unique_name_in_owner = true
+position = Vector2(444, 174)
+freeze = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2073730598]
+position = Vector2(445, 162)
+zoom = Vector2(2, 2)
+
+[node name="Player" parent="." unique_id=574379847 instance=ExtResource("2_72e8q")]
+position = Vector2(444, 276)
+automatic_follow = true
+
+[node name="ESCLabel" type="Label" parent="." unique_id=1937552671]
+offset_left = 126.0
+offset_top = -11.0
+offset_right = 304.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("2_0rdsr")
+theme_override_font_sizes/font_size = 8
+text = "ESC: Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="GameManager/Countdown/Timer" to="GameManager/Countdown" method="_on_timer_timeout"]

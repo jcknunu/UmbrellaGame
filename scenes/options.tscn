@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dvweob5hok074"]
+
+[ext_resource type="Script" uid="uid://c2py7fxl0qhk7" path="res://scripts/button_manager.gd" id="1_yjkok"]
+[ext_resource type="FontFile" uid="uid://cagi2yev655cl" path="res://assets/fonts/PixelOperator8.ttf" id="2_2iy26"]
+
+[node name="Options" type="Node2D" unique_id=675333532]
+
+[node name="ButtonManager" type="Control" parent="." unique_id=403987607]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yjkok")
+
+[node name="FollowToggle" type="Button" parent="ButtonManager" unique_id=1696092835]
+layout_mode = 0
+offset_left = 638.0
+offset_top = 275.0
+offset_right = 700.0
+offset_bottom = 317.0
+theme_override_fonts/font = ExtResource("2_2iy26")
+text = "OFF"
+
+[node name="FollowToggleText" type="Label" parent="." unique_id=1271293628]
+offset_left = 399.0
+offset_top = 275.0
+offset_right = 627.0
+offset_bottom = 317.0
+theme_override_fonts/font = ExtResource("2_2iy26")
+text = "Automatic Follow: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="ButtonManager/FollowToggle" to="ButtonManager" method="_on_follow_toggle_pressed"]
