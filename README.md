@@ -58,6 +58,10 @@ I fixed this by making it so that the walls apply velocity to the paper's rigid 
 (This is in the script for the paper).
 
 ```gdscript
+func _on_body_entered(body: Node) -> void:
+	if (body.name == "Player"):
+		apply_central_force(Vector2(0, -30000))
+		game_manager.add_score()
 	elif (body.name == "Wall"):
 		apply_central_force(Vector2(10000, 0))
 	elif (body.name == "Wall2"):
@@ -66,6 +70,8 @@ I fixed this by making it so that the walls apply velocity to the paper's rigid 
 		set_deferred("freeze", true)
 		game_manager.display_retry()
 ```
+
+Collisions with the player cause an upward force of -30,000, while collisions with the walls (the two sides of the screen) cause a horizontal force of 10,000 to be applied to the paper. This results in more dynamic movement from the physics object.
 
 
 ## Conclusion
