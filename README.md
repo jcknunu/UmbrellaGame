@@ -45,6 +45,9 @@ My first game project made in Godot. Through this project, I got familiar with m
 
 The umbrella and the piece of paper both use a circular collision mask--this makes it so that the piece of paper will almost always bounce off the umbrella in a non-straightforward way.
 
+<img width="662" height="387" alt="Screenshot 2026-11-29 155707" src="https://github.com/user-attachments/assets/9996358b-a1ee-4600-9c3d-77d9d245a1ad" />
+
+
 
 ## Reflections
 There was an initial bug where if the player simply stayed in one place, the piece of paper would never move and you would get infinite points from it.
