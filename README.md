@@ -3,6 +3,17 @@
 <!-- Created with GitHub Repo Banner by Waren Gonzaga: https://ghrb.waren.build -->
 A 2D physics-based game where you play as an unbrella made in Godot.
 
+[Video Demonstration](#video-demonstration)
+
+[How to Play](#how-to-play)
+
+[Overview](#overview)
+
+[Reflections](#reflections)
+
+[Conclusion](#conclusion)
+
+
 
 ## Video Demonstration
 https://www.youtube.com/watch?v=dPlgptxU-O0
@@ -17,10 +28,21 @@ The game can be played in your browser on itch.io here: https://jcknunu.itch.io/
 
 
 ## Overview
+My first game project made in Godot. Through this project, I got familiar with many different aspects of Godot such as:
+* Globals and Global Variables
+* RigidBody2Ds
+* Signals
+* Export variables
+* Timers
+* Labels
 
+The umbrella and the piece of paper both use a circular collision mask--this makes it so that the piece of paper will almost always bounce off the umbrella in a non-straightforward way.
 
 ## Reflections
 There was an initial bug where if the player simply stayed in one place, the piece of paper would never move and you would get infinite points from it.
 The fix for this was to simply move the piece of paper slightly to the left, causing it to land on the umbrella at a non-perfect angle so that 
 it would be launched in a different direction.
 
+
+## Conclusion
+I hope to learn more about Godot and its many features. I'm already developing my next "prototype" which you can see on my pinned repositories as well. Thank you for reading and playing.
